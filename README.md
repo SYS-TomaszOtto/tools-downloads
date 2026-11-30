@@ -38,7 +38,7 @@ Bulk-renames files in a folder, either with a numbered prefix (like `MN-01 - Tit
 
 A single web page that maps any folder you pick as a mind map, size treemap, explorer or searchable table, with previews (including Word, Excel and PowerPoint) and smart categories. It remembers the last folder you opened.
 
-- **Download:** [File-Mapper.html](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/file-mapper-v1.2.0/File-Mapper.html) (or the [zip with README and licence](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/file-mapper-v1.2.0/file-mapper-v1.2.0.zip))
+- **Download:** [File-Mapper.html](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/file-mapper-v1.2.1/File-Mapper.html) (or the [zip with README and licence](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/file-mapper-v1.2.1/file-mapper-v1.2.1.zip))
 - **How to run:** double-click `File-Mapper.html` to open it in Edge or Chrome, then click **Choose folder**.
 
 ## Pathway Pro
