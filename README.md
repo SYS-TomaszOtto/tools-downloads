@@ -61,7 +61,7 @@ Browse and full-text search your OneDrive or any local folder in Edge, using a s
 
 ## Keystroke Visualiser (KeyVis Pro)
 
-**Status: Waiting for IT approval / Fix pending.** May be flagged by antivirus; do not run on a company laptop until your IT approves it. `v1.1.0` adds the 7-style theme picker (pending Windows verification).
+**Status: Waiting for IT approval.** May be flagged by antivirus; do not run on a company laptop until your IT approves it. `v1.1.0` adds the 7-style theme picker.
 
 Shows your keystrokes and mouse clicks on screen, with a drawing overlay, for screen sharing and demos. Pause or quit it before typing anything confidential.
 
