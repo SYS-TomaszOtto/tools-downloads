@@ -61,20 +61,20 @@ Browse and full-text search your OneDrive or any local folder in Edge, using a s
 
 ## Keystroke Visualiser (KeyVis Pro)
 
-**Status: Waiting for IT approval.** May be flagged by antivirus; do not run on a company laptop until your IT approves it.
+**Status: Waiting for IT approval / Fix pending.** May be flagged by antivirus; do not run on a company laptop until your IT approves it. `v1.1.0` adds the 7-style theme picker (pending Windows verification).
 
 Shows your keystrokes and mouse clicks on screen, with a drawing overlay, for screen sharing and demos. Pause or quit it before typing anything confidential.
 
-- **Download:** [key-vis-pro-v1.0.0.zip](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/key-vis-pro-v1.0.0/key-vis-pro-v1.0.0.zip)
+- **Download:** [key-vis-pro-v1.1.0.zip](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/key-vis-pro-v1.1.0/key-vis-pro-v1.1.0.zip)
 - **How to run:** unzip, open Windows PowerShell in the folder and run `.\scripts\KeyViz.ps1` (Ctrl+Alt+Q quits).
 
 ## Mouse Jiggler
 
-**Status: Beta**
+**Status: Beta (Fix pending).** `v1.1.0` adds the 7-style theme picker (pending Windows verification).
 
 Keeps the PC awake during long manual tasks, so the VPN doesn't drop when the screen locks or you are logged off. Use it only within your organisation's rules.
 
-- **Download:** [mouse-jiggler-v1.0.0.zip](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/mouse-jiggler-v1.0.0/mouse-jiggler-v1.0.0.zip)
+- **Download:** [mouse-jiggler-v1.1.0.zip](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/mouse-jiggler-v1.1.0/mouse-jiggler-v1.1.0.zip)
 - **How to run:** unzip, open Windows PowerShell in the folder, run `.\scripts\MouseJiggler.ps1` and click **Start Jiggler**.
 
 ## Coming later
