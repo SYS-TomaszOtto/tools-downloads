@@ -70,7 +70,9 @@ Shows your keystrokes and mouse clicks on screen, with a drawing overlay, for sc
 
 ## Mouse Jiggler
 
-**Status: Beta (Fix pending).** `v1.1.0` adds the 7-style theme picker (pending Windows verification).
+**Status: Beta**
+
+`v1.1.0` adds the 7-style theme picker.
 
 Keeps the PC awake during long manual tasks, so the VPN doesn't drop when the screen locks or you are logged off. Use it only within your organisation's rules.
 
