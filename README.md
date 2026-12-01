@@ -41,6 +41,15 @@ A single web page that maps any folder you pick as a mind map, size treemap, exp
 - **Download:** [File-Mapper.html](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/file-mapper-v1.2.3/File-Mapper.html) (or the [zip with README and licence](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/file-mapper-v1.2.3/file-mapper-v1.2.3.zip))
 - **How to run:** double-click `File-Mapper.html` to open it in Edge or Chrome, then click **Choose folder**.
 
+## Checklist Pro
+
+**Status: Ready**
+
+An offline checklist and self-check app built for narrow or minimized windows as well as full-screen use, with nested folders, unlimited task nesting, versioned checklists (`v1`, `v2`, ...), CSV/Excel/Markdown import, portable `.json` save/open, and dark mode.
+
+- **Download:** [checklist-pro-v1.0.0.zip](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/checklist-pro-v1.0.0/checklist-pro-v1.0.0.zip)
+- **How to run:** unzip and double-click `index.html` to open it in Edge or Chrome.
+
 ## Pathway Pro
 
 **Status: Ready**
