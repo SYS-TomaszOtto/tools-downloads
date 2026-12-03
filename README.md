@@ -1,5 +1,7 @@
 # Tools downloads
 
+**Website:** [sys-tomaszotto.github.io/tools-downloads](https://sys-tomaszotto.github.io/tools-downloads/), every tool with its latest download.
+
 Free downloads of small tools by Tomasz Otto. No GitHub account needed: click a link and the file downloads.
 
 Everything runs locally on your own computer. Nothing is uploaded anywhere.
@@ -17,6 +19,7 @@ Everything runs locally on your own computer. Nothing is uploaded anywhere.
 | Status | Meaning |
 |---|---|
 | **Ready** | Tested and in regular use. |
+| **Needs testing** | The newest version has not been fully tested yet. The last tested version is named next to it. |
 | **Beta** | Works, but not fully tested. Expect rough edges. |
 | **Pilot** | Early version being tried out on real work. Feedback welcome. |
 | **Fix pending** | A fix has been made but not yet tested. |
@@ -47,7 +50,9 @@ A single web page that maps any folder you pick as a mind map, size treemap, exp
 
 An offline checklist and self-check app built for narrow or minimized windows as well as full-screen use, with nested folders, unlimited task nesting, versioned checklists (`v1`, `v2`, ...), CSV/Excel/Markdown import, portable `.json` save/open, and dark mode.
 
-- **Download:** [checklist-pro-v1.0.0.zip](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/checklist-pro-v1.0.0/checklist-pro-v1.0.0.zip)
+**Needs testing — last tested version: v1.0.0.** `v1.1.0` was tested in a browser over a local server; not yet tested from `file://` on the work laptop. `v1.1.0` adds versions per checklist (old data upgrades itself), editing and moving everything with undo, templates that can be updated later, a Library tab and a movable bottom bar.
+
+- **Download:** [checklist-pro-v1.1.0.zip](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/checklist-pro-v1.1.0/checklist-pro-v1.1.0.zip) ([SHA256SUMS](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/checklist-pro-v1.1.0/SHA256SUMS))
 - **How to run:** unzip and double-click `index.html` to open it in Edge or Chrome.
 
 ## Pathway Pro
@@ -70,7 +75,7 @@ Browse and full-text search your OneDrive or any local folder in Edge, using a s
 
 ## Keystroke Visualiser (KeyVis Pro)
 
-**Status: Waiting for IT approval.** May be flagged by antivirus; do not run on a company laptop until your IT approves it. `v1.1.0` adds the 7-style theme picker.
+**Status: Waiting for IT approval.** May be flagged by antivirus; do not run on a company laptop until your IT approves it. `v1.1.0` adds the 7-style theme picker. **Needs testing on Windows — last tested version: v1.0.0.**
 
 Shows your keystrokes and mouse clicks on screen, with a drawing overlay, for screen sharing and demos. Pause or quit it before typing anything confidential.
 
@@ -81,7 +86,7 @@ Shows your keystrokes and mouse clicks on screen, with a drawing overlay, for sc
 
 **Status: Beta**
 
-`v1.1.0` adds the 7-style theme picker.
+`v1.1.0` adds the 7-style theme picker. **Needs testing on Windows — last tested version: v1.0.0.**
 
 Keeps the PC awake during long manual tasks, so the VPN doesn't drop when the screen locks or you are logged off. Use it only within your organisation's rules.
 

@@ -1,0 +1,57 @@
+# Keeps the tools website (docs/, served by GitHub Pages from main -> /docs)
+# in step with the releases. It regenerates docs/tools.json from the latest
+# public releases, commits it only if something changed, and then asks Pages
+# to rebuild. The page fetches tools.json when it loads, so index.html does not
+# need rebuilding for a new release.
+# Uses only the built-in GITHUB_TOKEN; no personal token or secret is needed.
+
+name: Update tools website
+
+on:
+  release:
+    types: [published, edited, deleted]   # a tool release in this repo
+  schedule:
+    - cron: "17 6 * * *"                  # daily, picks up Pathway Pro releases
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit docs/tools.json
+  pages: write      # request a Pages build
+
+concurrency:
+  group: update-tools
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Regenerate tools.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node docs/scripts/build-tools-json.mjs
+      - name: Commit if changed
+        id: commit
+        run: |
+          if git diff --quiet -- docs/tools.json; then
+            echo "tools.json unchanged"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs/tools.json
+          git commit -m "Update tools.json from latest releases"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # A push made with GITHUB_TOKEN may not start a Pages build by itself,
+      # so ask for one explicitly (also on a manual run).
+      - name: Rebuild Pages
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent

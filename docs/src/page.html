@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Free downloads of small tools that run locally on your own computer.">
+<meta name="color-scheme" content="light dark">
+<title>Tools downloads</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230f766e'/%3E%3Cpath d='M7 12l5 5 5-5M12 6v11' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>/*@KIT_CSS@*/</style>
+<style>
+/* ===== Tools dashboard (app layer on top of the Tactile Kit) ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+html { overflow-x: clip; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--body-font, system-ui, sans-serif);
+  min-height: 100dvh;
+  --bar-h: 64px;
+  --gutter: clamp(16px, 2.4vw, 40px);
+}
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 10px 14px; background: var(--surface); color: var(--text); border-radius: 8px; }
+.skip:focus { top: 8px; }
+
+/* Header: one compact calm line */
+.app-head { position: sticky; top: 0; z-index: 30; }
+.head-inner { display: flex; align-items: center; gap: 12px; padding: 10px var(--gutter); min-height: 52px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--heading-font, inherit); font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand-mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--btn-bg, var(--accent)); color: var(--btn-fg, var(--accent-text)); flex: none; }
+.brand-mark svg { width: 18px; height: 18px; }
+.head-chip { margin-left: auto; font-size: .82rem; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+
+main { padding: 0 var(--gutter) calc(var(--bar-h) + 28px + env(safe-area-inset-bottom, 0px)); }
+body.bar-collapsed main { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: clamp(20px, 3vw, 56px); align-items: start; padding: clamp(18px, 3vh, 36px) 0 clamp(16px, 2.5vh, 28px); }
+.meta-strip { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 18px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2, var(--surface)); width: fit-content; max-width: 100%; }
+.meta-strip div { min-width: 0; }
+.meta-strip dt { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.meta-strip dd { margin: 2px 0 0; font-weight: 600; font-size: .9rem; }
+.hero h1 { font-family: var(--heading-font, inherit); font-size: clamp(2rem, 1.2rem + 3.4vw, 4.4rem); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+.hero h1 .accent { color: var(--accent); }
+.lede { font-size: clamp(1rem, .95rem + .3vw, 1.2rem); line-height: 1.55; color: var(--text-soft, var(--text)); margin: 0 0 14px; max-width: 70ch; }
+.notice { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--border-strong, var(--border)); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--surface); font-size: .92rem; line-height: 1.5; max-width: 80ch; }
+.notice svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions .tactile-btn, .card-actions .tactile-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; }
+.tactile-btn svg { width: 16px; height: 16px; flex: none; }
+html[data-style] .tactile-btn.btn-primary { background: var(--btn-bg, var(--accent)); color: var(--btn-fg, var(--accent-text)); border-color: transparent; font-weight: 700; }
+
+/* What's new panel */
+.news { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 16px; box-shadow: var(--shadow-card, none); }
+.news h2 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; font-size: 1.05rem; font-family: var(--heading-font, inherit); }
+.news ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.news li a { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; border: 1px solid var(--border); color: var(--text); text-decoration: none; background: var(--surface-2, var(--surface)); }
+.news li a:hover { border-color: var(--accent); }
+.news .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, hsl(var(--h) 65% 38%), hsl(calc(var(--h) + 35) 70% 26%)); }
+.news .ico svg { width: 20px; height: 20px; }
+.news strong { display: block; font-size: .95rem; }
+.news small { color: var(--text-muted); font-size: .82rem; }
+.news .when { font-size: .8rem; color: var(--text-muted); white-space: nowrap; }
+
+/* Shelf header and filters */
+.shelf-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 6px 0 12px; }
+.shelf-head h2 { margin: 0; font-size: 1.25rem; font-family: var(--heading-font, inherit); }
+.count { color: var(--text-muted); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-strong, var(--border)); background: var(--surface); color: var(--text); font: inherit; font-size: .88rem; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--btn-bg, var(--accent)); color: var(--btn-fg, var(--accent-text)); border-color: transparent; font-weight: 700; }
+.empty { padding: 30px; text-align: center; color: var(--text-muted); border: 1px dashed var(--border-strong, var(--border)); border-radius: 14px; }
+
+/* Cards */
+.tools { --card-w: clamp(250px, 19vw, 340px); }
+.tools[data-view="showcase"] { display: flex; gap: clamp(14px, 1.4vw, 24px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; justify-content: safe center; padding: 12px 6px 22px; scroll-padding: 0 6px; perspective: 1400px; scrollbar-width: thin; }
+.tools[data-view="grid"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: clamp(12px, 1.2vw, 20px); padding: 4px 0 12px; }
+.slot { scroll-snap-align: center; flex: 0 0 var(--card-w); transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s; transform-style: preserve-3d; }
+.tools[data-view="showcase"] .slot { transform: rotateY(calc(var(--d, 0) * -14deg)) scale(calc(1 - var(--ad, 0) * .07)); opacity: calc(1 - var(--ad, 0) * .25); }
+html[data-motion="off"] .slot, html[data-style="clear"] .slot { transform: none !important; opacity: 1 !important; transition: none; }
+@media (prefers-reduced-motion: reduce) { .slot { transform: none !important; opacity: 1 !important; transition: none; } }
+
+.tool-card { height: 100%; display: flex; flex-direction: column; overflow: hidden; padding: 0 !important; }
+.tools[data-view="showcase"] .tool-card { height: clamp(430px, calc(100dvh - var(--bar-h) - 170px), 620px); }
+.art { position: relative; flex: 1 1 46%; min-height: 150px; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(120% 90% at 30% 10%, hsl(var(--h) 75% 52% / .9), transparent 60%), linear-gradient(160deg, hsl(var(--h) 60% 30%), hsl(calc(var(--h) + 40) 65% 14%)); }
+.tools[data-view="grid"] .art { flex: 0 0 120px; min-height: 120px; }
+.art .ghost { position: absolute; width: 78%; height: 78%; right: -16%; top: -10%; color: #fff; opacity: .13; }
+.art .tile { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; color: #fff; background: hsl(var(--h) 70% 42%); box-shadow: 0 10px 30px hsl(var(--h) 80% 20% / .55), inset 0 1px 0 rgb(255 255 255 / .35); }
+.art .tile svg { width: 32px; height: 32px; }
+.tools[data-view="grid"] .art .tile { width: 52px; height: 52px; border-radius: 14px; }
+.body { flex: 1 1 54%; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; text-align: left; }
+.cat { margin: 0; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+.body h3 { margin: 0; font-family: var(--heading-font, inherit); font-size: 1.3rem; line-height: 1.2; }
+.tagline { margin: 0; color: var(--text-soft, var(--text)); line-height: 1.45; }
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0 0; font-size: .84rem; color: var(--text-muted); }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border-strong, var(--border)); color: var(--text); font-weight: 700; font-size: .78rem; background: var(--surface); }
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+.badge.ready { --dot: #16a34a; } .badge.beta { --dot: #d97706; } .badge.waiting { --dot: #dc2626; }
+.how { margin: 4px 0 0; font-size: .86rem; line-height: 1.45; color: var(--text-muted); }
+.tools[data-view="showcase"] .how { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.warn-line { margin: 2px 0 0; font-size: .84rem; font-weight: 600; color: var(--text); }
+.badge.testing { --dot: #d97706; border-style: dashed; }
+.test-line { margin: 2px 0 0; font-size: .84rem; font-weight: 600; color: var(--text); }
+.test-line small { display: block; font-weight: 400; color: var(--text-muted); }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+.card-actions .tactile-btn { flex: 1 1 auto; justify-content: center; }
+
+/* Updates + About panels */
+.page { padding: clamp(18px, 3vh, 36px) 0; }
+.page h1 { font-family: var(--heading-font, inherit); font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem); margin: 0 0 8px; }
+.page > p { color: var(--text-soft, var(--text)); margin: 0 0 18px; max-width: 80ch; }
+.upd { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+.upd li { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.upd time { grid-row: span 3; font-weight: 700; font-size: .9rem; color: var(--text-muted); min-width: 6.5em; }
+.upd strong { font-size: 1.02rem; }
+.upd span { color: var(--text-soft, var(--text)); font-size: .92rem; }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+.about-grid section { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 16px 18px; }
+.about-grid h2 { margin: 0 0 8px; font-size: 1.1rem; font-family: var(--heading-font, inherit); }
+.about-grid ul { margin: 0; padding-left: 1.2em; line-height: 1.6; }
+.about-grid table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.about-grid th, .about-grid td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+
+/* Bottom bar: tabs left, search in the middle, utilities right */
+.appbar { position: fixed; z-index: 40; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); min-height: var(--bar-h); display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 18px; border: 1px solid var(--border-strong, var(--border)); background: var(--surface-elevated, var(--surface)); box-shadow: var(--shadow-dock, 0 8px 30px rgb(0 0 0 / .18)); }
+.appbar .tactile-tabs { display: flex; gap: 2px; flex: none; }
+.appbar .tactile-tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 60px; min-height: 48px; padding: 4px 8px; background: none; border: 0; color: var(--text-muted); font: inherit; font-size: 11px; cursor: pointer; border-radius: 12px; }
+.appbar .tactile-tabs button[aria-selected="true"] { color: var(--text); font-weight: 700; }
+.appbar .tactile-tabs svg { width: 22px; height: 22px; }
+.bar-main { flex: 1 1 auto; min-width: 0; display: flex; }
+.search { position: relative; flex: 1; min-width: 0; }
+.search svg { position: absolute; left: 12px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.search input { width: 100%; min-height: 44px; padding: 8px 12px 8px 38px; border-radius: 12px; border: 1px solid var(--border-strong, var(--border)); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+.search input::placeholder { color: var(--text-muted); opacity: 1; }
+.bar-utils { display: flex; align-items: center; gap: 4px; flex: none; }
+.seg { display: flex; border: 1px solid var(--border-strong, var(--border)); border-radius: 12px; overflow: hidden; }
+.seg button, .icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--text); font: inherit; font-size: .86rem; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--btn-bg, var(--accent)); color: var(--btn-fg, var(--accent-text)); font-weight: 700; }
+.seg svg, .icon-btn svg { width: 20px; height: 20px; flex: none; }
+.icon-btn { border-radius: 12px; }
+.bar-restore { position: fixed; z-index: 40; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); min-height: 48px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border-strong, var(--border)); background: var(--surface-elevated, var(--surface)); color: var(--text); font: inherit; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: var(--shadow-dock, none); cursor: pointer; }
+.bar-restore svg { width: 18px; height: 18px; }
+body.bar-collapsed .appbar { display: none; }
+body:not(.bar-collapsed) .bar-restore { display: none; }
+
+/* Disclaimer dialog */
+dialog { border: 1px solid var(--border-strong, var(--border)); border-radius: 16px; background: var(--surface); color: var(--text); max-width: min(640px, calc(100vw - 32px)); padding: 20px 22px; }
+dialog::backdrop { background: rgb(0 0 0 / .55); }
+dialog h2 { margin-top: 0; }
+dialog ul { padding-left: 1.2em; line-height: 1.6; }
+
+/* Responsive */
+@media (max-width: 1100px) { .hero { grid-template-columns: 1fr; } .news ol { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } }
+@media (max-width: 720px) {
+  .seg .lbl { display: none; }
+  .head-chip { display: none; }
+  .appbar .tactile-tabs button { min-width: 50px; padding: 4px 4px; }
+  .appbar { gap: 6px; }
+  .tools { --card-w: min(82vw, 320px); }
+  .hero h1 { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+}
+@media (max-width: 480px) {
+  .seg button { min-width: 40px; padding: 0 8px; }
+  .appbar .tactile-tabs button { min-width: 44px; }
+  .bar-utils .collapse { display: none; }
+  .search input { padding-left: 34px; }
+  .search svg { left: 10px; }
+  .meta-strip { gap: 6px 14px; padding: 8px 12px; }
+}
+@media (min-width: 2200px) { .tools { --card-w: clamp(300px, 15vw, 380px); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tools</a>
+
+<header class="tactile-header app-head">
+  <div class="head-inner">
+    <a class="brand" href="#" aria-label="Tools downloads, home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+      <span>Tools downloads</span>
+    </a>
+    <span class="head-chip" id="headChip"></span>
+  </div>
+</header>
+
+<main id="main" class="tactile-stage">
+  <section data-tactile-panel="tools" class="is-active" id="panel-tools" aria-labelledby="heroTitle">
+    <div class="hero">
+      <div>
+        <dl class="meta-strip" id="metaStrip"></dl>
+        <h1 id="heroTitle">Small tools, <span class="accent">made to run on your own computer</span></h1>
+        <p class="lede">Free downloads for everyday file, checklist and screen-sharing jobs. No GitHub account needed: click Download and the file arrives. Everything runs locally, and nothing is uploaded anywhere.</p>
+        <p class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
+          <span><strong>Personal side projects, not official company software.</strong> Provided as is, at your own risk. Check your organisation's IT rules before installing anything. <button type="button" class="linkish" data-open-disclaimer>Read the full disclaimer</button></span></p>
+        <div class="actions">
+          <a class="tactile-btn btn-primary" href="#tools" id="browseBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Browse the tools</a>
+          <button class="tactile-btn" type="button" data-goto="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>What's new</button>
+          <button class="tactile-btn" type="button" data-goto="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>Status key</button>
+          <a class="tactile-btn" id="allReleases" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>All releases on GitHub</a>
+        </div>
+      </div>
+      <aside class="news" aria-labelledby="newsTitle">
+        <h2 id="newsTitle">Latest releases</h2>
+        <ol id="newsList"></ol>
+      </aside>
+    </div>
+
+    <div class="shelf-head">
+      <h2 id="shelfTitle">All tools <span class="count" id="count"></span></h2>
+      <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+    </div>
+    <div class="tools" id="tools" data-view="showcase" role="region" aria-labelledby="shelfTitle" tabindex="0"></div>
+    <p class="empty" id="empty" hidden>No tools match your search.</p>
+    <p class="vh" aria-live="polite" id="live"></p>
+  </section>
+
+  <section data-tactile-panel="updates" id="panel-updates" aria-labelledby="updTitle">
+    <div class="page">
+      <h1 id="updTitle">What's new</h1>
+      <p>The newest release of each tool, most recent first. Each link opens the release notes on GitHub.</p>
+      <ol class="upd" id="updList"></ol>
+    </div>
+  </section>
+
+  <section data-tactile-panel="about" id="panel-about" aria-labelledby="aboutTitle">
+    <div class="page">
+      <h1 id="aboutTitle">About these downloads</h1>
+      <p>Small tools by Tomasz Otto, shared as plain downloads. The source code stays private; finished versions are published as releases on GitHub.</p>
+      <div class="about-grid">
+        <section aria-labelledby="dTitle">
+          <h2 id="dTitle">Disclaimer: please read</h2>
+          <ul id="disclaimerList">
+            <li>These are <strong>personal side projects</strong>. They are <strong>not official company software</strong> and are not supported by any employer or IT department.</li>
+            <li>They are provided <strong>as is, without warranty of any kind</strong>, express or implied.</li>
+            <li><strong>Use them at your own risk.</strong> The author is not liable for any loss or damage, including lost or damaged files.</li>
+            <li><strong>Check your organisation's IT rules</strong> before installing or running anything. If in doubt, ask your IT team first.</li>
+            <li><strong>Test on copies of your files first</strong>, never on the only copy.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="sTitle">
+          <h2 id="sTitle">Status key</h2>
+          <table>
+            <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge ready">Ready</span></td><td>Tested and in regular use.</td></tr>
+              <tr><td><span class="badge beta">Beta</span></td><td>Works, but not fully tested. Expect rough edges.</td></tr>
+              <tr><td><span class="badge waiting">Waiting for IT</span></td><td>May be flagged by antivirus. Do not run on a company laptop until your IT approves it.</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section aria-labelledby="lTitle">
+          <h2 id="lTitle">Licence</h2>
+          <p>Everything here is released under the MIT licence, copyright 2026 Tomasz Otto. The MIT licence includes the no-warranty and no-liability terms above. <a id="repoLink" href="#">See the downloads repository</a>.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="appbar" aria-label="Main">
+  <div class="tactile-tabs" role="tablist" aria-label="Sections">
+    <button role="tab" type="button" data-tactile-tab="tools" aria-controls="panel-tools" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Tools</span>
+    </button>
+    <button role="tab" type="button" data-tactile-tab="updates" aria-controls="panel-updates" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>New</span>
+    </button>
+    <button role="tab" type="button" data-tactile-tab="about" aria-controls="panel-about" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>
+      <span>About</span>
+    </button>
+  </div>
+  <div class="bar-main">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="vh" for="q">Search tools</label>
+      <input id="q" type="search" placeholder="Search tools" autocomplete="off">
+    </div>
+  </div>
+  <div class="bar-utils">
+    <div class="seg" role="group" aria-label="Layout">
+      <button type="button" data-view="showcase" aria-pressed="true" title="Showcase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 7v10M21 7v10"/></svg><span class="lbl">Showcase</span></button>
+      <button type="button" data-view="grid" aria-pressed="false" title="Grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lbl">Grid</span></button>
+    </div>
+    <button type="button" class="icon-btn" id="styleBtn" aria-label="Style and theme" title="Style and theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></button>
+    <button type="button" class="icon-btn collapse" id="collapseBtn" aria-label="Hide the bottom bar" title="Hide bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+</nav>
+<button type="button" class="bar-restore" id="restoreBtn" aria-label="Show the bottom bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>Menu</button>
+
+<dialog id="disclaimer" aria-labelledby="dlgTitle">
+  <h2 id="dlgTitle">Disclaimer</h2>
+  <ul id="dlgList"></ul>
+  <form method="dialog"><button class="tactile-btn btn-primary" type="submit">Close</button></form>
+</dialog>
+
+<script>/*@KIT_JS@*/</script>
+<script>
+(function () {
+  'use strict';
+  var EMBEDDED = /*@TOOLS_JSON@*/null;
+  var KEY = 'tools-dash-';
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(KEY + k); localStorage.setItem(KEY + k, v); } catch (e) { return null; } }
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var ICONS = {
+    map: '<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.5" cy="18" r="2"/><path d="M6.2 7.2 9.6 10.3M17.8 7.2l-3.4 3.1M6.2 16.8l3.4-3.1M17.8 16.8l-3.4-3.1"/>',
+    search: '<path d="M4 5a1 1 0 0 1 1-1h4l2 2h8a1 1 0 0 1 1 1v3"/><path d="M4 5v13a1 1 0 0 0 1 1h6"/><circle cx="16" cy="15" r="3.5"/><path d="m21 20-2.5-2.5"/>',
+    rename: '<path d="M4 7h10M4 12h7M4 17h5"/><path d="m14.5 18.5 6-6-2-2-6 6-.7 2.7z"/>',
+    check: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/>',
+    path: '<path d="M5 20c0-6 4-7 7-8s7-3 7-8"/><circle cx="5" cy="20" r="1.6"/><circle cx="19" cy="4" r="1.6"/><path d="M10 7.5 12 4l2 3.5"/>',
+    keys: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10"/>',
+    mouse: '<rect x="7" y="3" width="10" height="17" rx="5"/><path d="M12 7v3M3 9l2 1-2 1M21 9l-2 1 2 1"/>'
+  };
+  function svg(name, cls) { return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.check) + '</svg>'; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeUrl(u) { return /^https:\/\/github\.com\/SYS-TomaszOtto\//.test(u || '') ? u : '#'; }
+  function fmtDate(d) { var p = String(d).split('-'); var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return p.length === 3 ? (+p[2]) + ' ' + m[+p[1] - 1] + ' ' + p[0] : d; }
+  function fmtSize(b) { if (!b) return ''; return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB'; }
+  function statusCls(s) { return /ready/i.test(s) ? 'ready' : /beta/i.test(s) ? 'beta' : 'waiting'; }
+
+  function testLabel(t) { return 'Needs testing — last tested version: v' + t.lastTested; }
+  function testLine(t) { return t.needsTesting ? '<p class="test-line">' + esc(testLabel(t)) + (t.testingNote ? '<small>' + esc(t.testingNote) + '</small>' : '') + '</p>' : ''; }
+  function testBadge(t) { return t.needsTesting ? ' <span class="badge testing" title="' + esc(testLabel(t)) + '">Needs testing</span>' : ''; }
+
+  var data = null, filterCat = 'All', query = '';
+
+  function card(t) {
+    var waiting = statusCls(t.status) === 'waiting';
+    return '<div class="slot" data-id="' + esc(t.id) + '"><article class="tool-card tactile-card" style="--h:' + (+t.hue || 200) + '" data-tui="' + esc(t.id.toUpperCase().replace(/-/g, '_')) + '" aria-labelledby="n-' + esc(t.id) + '">' +
+      '<div class="art" aria-hidden="true">' + svg(t.icon, 'ghost') + '<span class="tile">' + svg(t.icon) + '</span></div>' +
+      '<div class="body">' +
+        '<p class="cat">' + esc(t.category) + '</p>' +
+        '<h3 id="n-' + esc(t.id) + '">' + esc(t.name) + '</h3>' +
+        '<p class="tagline">' + esc(t.tagline) + '</p>' +
+        '<p class="facts"><span class="badge ' + statusCls(t.status) + '">' + esc(t.status) + '</span><span>v' + esc(t.version) + '</span><span>' + esc(fmtDate(t.date)) + '</span>' + (t.sizeBytes ? '<span>' + fmtSize(t.sizeBytes) + '</span>' : '') + '</p>' +
+        (waiting ? '<p class="warn-line">Do not run on a company laptop until your IT approves it.</p>' : '') +
+        testLine(t) +
+        '<p class="how">' + esc(t.howToRun) + '</p>' +
+        '<div class="card-actions">' +
+          '<a class="tactile-btn btn-primary" href="' + esc(safeUrl(t.download)) + '" aria-label="Download ' + esc(t.name) + ', ' + esc(t.fileName) + (t.sizeBytes ? ', ' + fmtSize(t.sizeBytes) : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>' +
+          '<a class="tactile-btn" href="' + esc(safeUrl(t.whatsNew)) + '" aria-label="What\'s new in ' + esc(t.name) + ' ' + esc(t.version) + ' (opens GitHub)">What\'s new</a>' +
+        '</div>' +
+      '</div></article></div>';
+  }
+
+  function visibleTools() {
+    var q = query.trim().toLowerCase();
+    return data.tools.filter(function (t) {
+      if (filterCat !== 'All' && t.category !== filterCat) return false;
+      if (!q) return true;
+      return (t.name + ' ' + t.tagline + ' ' + t.category + ' ' + t.status).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function renderTools() {
+    var list = visibleTools();
+    $('#tools').innerHTML = list.map(card).join('');
+    $('#empty').hidden = list.length > 0;
+    $('#count').textContent = '(' + list.length + ')';
+    $('#live').textContent = list.length + (list.length === 1 ? ' tool' : ' tools') + ' shown';
+    requestAnimationFrame(updateDepth);
+  }
+
+  function renderStatic() {
+    var s = data.site || {};
+    var sorted = data.tools.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    $('#headChip').textContent = data.tools.length + ' tools · updated ' + fmtDate(data.generated);
+    $('#metaStrip').innerHTML = [
+      ['Author', s.author], ['Checker', s.checker || '—'], ['Tools', String(data.tools.length)],
+      ['Last release', fmtDate(data.generated)], ['Status', s.statusLabel]
+    ].map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
+    $('#allReleases').href = safeUrl(s.releasesUrl);
+    $('#repoLink').href = safeUrl(s.repoUrl);
+    $('#newsList').innerHTML = sorted.slice(0, 3).map(function (t) {
+      return '<li><a href="' + esc(safeUrl(t.whatsNew)) + '" style="--h:' + (+t.hue || 200) + '"><span class="ico" aria-hidden="true">' + svg(t.icon) + '</span><span><strong>' + esc(t.name) + ' ' + esc(t.version) + '</strong><small>' + esc(t.tagline) + '</small></span><span class="when">' + esc(fmtDate(t.date)) + '</span></a></li>';
+    }).join('');
+    $('#updList').innerHTML = sorted.map(function (t) {
+      return '<li><time datetime="' + esc(t.date) + '">' + esc(fmtDate(t.date)) + '</time><strong>' + esc(t.name) + ' ' + esc(t.version) + ' <span class="badge ' + statusCls(t.status) + '">' + esc(t.status) + '</span>' + testBadge(t) + '</strong><span>' + esc(t.releaseTitle) + (t.needsTesting ? ' (' + esc(testLabel(t)) + ')' : '') + '</span><span><a href="' + esc(safeUrl(t.whatsNew)) + '">Release notes</a> · <a href="' + esc(safeUrl(t.download)) + '">Download ' + esc(t.fileName) + '</a></span></li>';
+    }).join('');
+    var cats = ['All'].concat(data.tools.map(function (t) { return t.category; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+    $('#chips').innerHTML = cats.map(function (c) { return '<button type="button" class="chip" aria-pressed="' + (c === filterCat) + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+    $('#dlgList').innerHTML = $('#disclaimerList').innerHTML;
+  }
+
+  // Showcase depth: cards turn slightly away from the centre, like a shelf.
+  var raf = 0;
+  function updateDepth() {
+    raf = 0;
+    var shelf = $('#tools');
+    if (shelf.dataset.view !== 'showcase') return;
+    var r = shelf.getBoundingClientRect(), mid = r.left + r.width / 2;
+    $$('.slot', shelf).forEach(function (el) {
+      var b = el.getBoundingClientRect();
+      var d = Math.max(-1.6, Math.min(1.6, (b.left + b.width / 2 - mid) / (b.width * 1.6)));
+      el.style.setProperty('--d', d.toFixed(3));
+      el.style.setProperty('--ad', Math.min(1, Math.abs(d)).toFixed(3));
+    });
+  }
+  $('#tools').addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(updateDepth); }, { passive: true });
+  window.addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(updateDepth); });
+  // Vertical wheel scrolls the showcase sideways (desktop mice).
+  $('#tools').addEventListener('wheel', function (e) {
+    var el = e.currentTarget;
+    if (el.dataset.view !== 'showcase' || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) return;
+    var max = el.scrollWidth - el.clientWidth;
+    if ((e.deltaY > 0 && el.scrollLeft >= max - 1) || (e.deltaY < 0 && el.scrollLeft <= 0)) return;
+    e.preventDefault(); el.scrollLeft += e.deltaY;
+  }, { passive: false });
+
+  // Open the showcase on the middle card, like a shelf seen from the front.
+  function centreShelf() {
+    var shelf = $('#tools'), slots = $$('.slot', shelf);
+    if (shelf.dataset.view !== 'showcase' || !slots.length || shelf.scrollWidth <= shelf.clientWidth) return;
+    var mid = slots[Math.floor((slots.length - 1) / 2)];
+    var mr = mid.getBoundingClientRect(), sr = shelf.getBoundingClientRect();
+    shelf.scrollLeft += (mr.left + mr.width / 2) - (sr.left + sr.width / 2);
+    updateDepth();
+  }
+
+  function setView(v) {
+    if (v !== 'grid') v = 'showcase';
+    $('#tools').dataset.view = v;
+    $$('.seg [data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
+    ls('view', v);
+    $$('.slot').forEach(function (el) { el.style.removeProperty('--d'); el.style.removeProperty('--ad'); });
+    requestAnimationFrame(centreShelf);
+  }
+  $$('.seg [data-view]').forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
+
+  $('#chips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]'); if (!b) return;
+    filterCat = b.dataset.cat;
+    $$('#chips .chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+    renderTools();
+  });
+
+  function goTab(id) { var b = $('[data-tactile-tab="' + id + '"]'); if (b && b.getAttribute('aria-selected') !== 'true') b.click(); }
+  $$('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { goTab(b.dataset.goto); window.scrollTo(0, 0); }); });
+  $('#q').addEventListener('input', function (e) { query = e.target.value; goTab('tools'); renderTools(); });
+  $('#browseBtn').addEventListener('click', function (e) { e.preventDefault(); $('#tools').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); $('#tools').focus({ preventScroll: true }); });
+
+  var dlg = $('#disclaimer');
+  $$('[data-open-disclaimer]').forEach(function (b) { b.addEventListener('click', function () { if (dlg.showModal) dlg.showModal(); else goTab('about'); }); });
+
+  function setCollapsed(c) {
+    document.body.classList.toggle('bar-collapsed', c);
+    ls('bar', c ? 'collapsed' : 'open');
+    (c ? $('#restoreBtn') : $('#collapseBtn')).focus({ preventScroll: true });
+  }
+  $('#collapseBtn').addEventListener('click', function () { setCollapsed(true); });
+  $('#restoreBtn').addEventListener('click', function () { setCollapsed(false); });
+  if (ls('bar') === 'collapsed') document.body.classList.add('bar-collapsed');
+
+  function start(d) {
+    data = d;
+    renderStatic();
+    setView(ls('view') || 'showcase');
+    renderTools();
+    centreShelf();
+  }
+
+  if (window.TactileKit) {
+    TactileKit.init({ storagePrefix: 'tools-dash-', defaultStyle: 'basic', defaultMode: 'system', pickerTrigger: '#styleBtn' });
+  }
+
+
+  // Contrast guard: some style/accent pairs give accent buttons under 4.5:1.
+  // Measure the real colours and nudge the button fill until text passes AA.
+  var probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;background:var(--accent);color:var(--accent-text)';
+  document.body.appendChild(probe);
+  function rgb(c) { var m = String(c).match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2]]; }
+  function lum(c) { return c.reduce(function (s, v, i) { v /= 255; v = v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return s + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function guardAccent() {
+    var root = document.documentElement;
+    root.style.removeProperty('--btn-bg'); root.style.removeProperty('--btn-fg');
+    var cs = getComputedStyle(probe), bg = rgb(cs.backgroundColor), fg = rgb(cs.color);
+    if (ratio(bg, fg) >= 4.5) return;
+    var W = [255, 255, 255], K = [0, 0, 0];
+    fg = ratio(bg, W) >= ratio(bg, K) ? W : K;
+    var toward = fg === W ? K : W, b = bg;
+    for (var t = 0; ratio(b, fg) < 4.5 && t <= 1; t += 0.04) b = bg.map(function (v, i) { return Math.round(v + (toward[i] - v) * t); });
+    root.style.setProperty('--btn-bg', 'rgb(' + b.join(',') + ')');
+    root.style.setProperty('--btn-fg', 'rgb(' + fg.join(',') + ')');
+  }
+  new MutationObserver(guardAccent)
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-style', 'data-mode', 'data-resolved-mode', 'data-accent'] });
+  var accentStyleObs = new MutationObserver(function () { guardAccent(); });
+  accentStyleObs.observe(document.head, { childList: true, subtree: true, characterData: true });
+  guardAccent();
+
+  // Served over http(s): use the live tools.json; opened as a file: use the embedded copy.
+  if (location.protocol.indexOf('http') === 0 && window.fetch) {
+    fetch('tools.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(start).catch(function () { start(EMBEDDED); });
+  } else { start(EMBEDDED); }
+})();
+</script>
+</body>
+</html>
