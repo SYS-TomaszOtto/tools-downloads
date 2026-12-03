@@ -90,12 +90,7 @@
       "repo": "SYS-TomaszOtto/tools-downloads",
       "tagPrefix": "key-vis-pro-v",
       "asset": "^key-vis-pro-v.*\\.zip$",
-      "howToRun": "May be flagged by antivirus: do not run on a company laptop until your IT approves it. Unzip, open PowerShell in the folder and run .\\scripts\\KeyViz.ps1 (Ctrl+Alt+Q quits). Pause or quit it before typing anything confidential.",
-      "testing": {
-        "version": "1.1.0",
-        "lastTested": "1.0.0",
-        "note": "Needs testing on Windows."
-      }
+      "howToRun": "May be flagged by antivirus: do not run on a company laptop until your IT approves it. Unzip, open PowerShell in the folder and run .\\scripts\\KeyViz.ps1 (Ctrl+Alt+Q quits). Pause or quit it before typing anything confidential."
     },
     {
       "id": "mouse-jiggler",
@@ -108,12 +103,7 @@
       "repo": "SYS-TomaszOtto/tools-downloads",
       "tagPrefix": "mouse-jiggler-v",
       "asset": "^mouse-jiggler-v.*\\.zip$",
-      "howToRun": "Use it only within your organisation's rules. Unzip, open PowerShell in the folder, run .\\scripts\\MouseJiggler.ps1 and click Start Jiggler.",
-      "testing": {
-        "version": "1.1.0",
-        "lastTested": "1.0.0",
-        "note": "Needs testing on Windows."
-      }
+      "howToRun": "Use it only within your organisation's rules. Unzip, open PowerShell in the folder, run .\\scripts\\MouseJiggler.ps1 and click Start Jiggler."
     }
   ],
   "allowedRepos": [
