@@ -61,6 +61,8 @@ An offline checklist and self-check app built for narrow or minimized windows as
 
 A single web page for tracking evidence and skills towards professional registration, and producing reports from them.
 
+**Needs testing — last tested version: v2026.11.30.** `v2026.12.05` passed the full test suite in a browser; not yet tried on a real OneDrive folder in Edge on the work laptop. It shows the evidence list as soon as a report opens, fixes the repeating sample-data banner and 22 wording slips in the built-in lists.
+
 - **Download:** [latest Pathway Pro release](https://github.com/SYS-TomaszOtto/pathway-pro/releases/latest) (download `Pathway-Pro.zip`)
 - **How to run:** unzip and follow the "How to use Pathway Pro" guide attached to the same release.
 
