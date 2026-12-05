@@ -61,7 +61,7 @@
       "asset": "^checklist-pro-v.*\\.zip$",
       "howToRun": "Unzip and double-click index.html to open it in Edge or Chrome.",
       "testing": {
-        "version": "1.1.0",
+        "version": "1.2.0",
         "lastTested": "1.0.0",
         "note": "Tested in a browser over a local server; not yet tested from file:// on the work laptop."
       }

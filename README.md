@@ -48,11 +48,11 @@ A single web page that maps any folder you pick as a mind map, size treemap, exp
 
 **Status: Ready**
 
-An offline checklist and self-check app built for narrow or minimized windows as well as full-screen use, with nested folders, unlimited task nesting, versioned checklists (`v1`, `v2`, ...), CSV/Excel/Markdown import, portable `.json` save/open, and dark mode.
+An offline checklist and self-check app built for narrow or minimized windows as well as full-screen use, with nested folders, unlimited task nesting, checklists (nodes) that each keep their own versions (`v1`, `v2`, ...) and runs, CSV/Excel/Markdown import, portable `.json` save/open, and dark mode.
 
-**Needs testing — last tested version: v1.0.0.** `v1.1.0` was tested in a browser over a local server; not yet tested from `file://` on the work laptop. `v1.1.0` adds versions per checklist (old data upgrades itself), editing and moving everything with undo, templates that can be updated later, a Library tab and a movable bottom bar.
+**Needs testing — last tested version: v1.0.0.** `v1.2.0` was tested in a browser over a local server; not yet tested from `file://` on the work laptop. `v1.1.0` added versions per checklist, editing and moving everything with undo, and templates that can be updated later. `v1.2.0` lets steps move or be copied between any template, node or run, duplicates folders, and lets you set a version's name, node and place at any time.
 
-- **Download:** [checklist-pro-v1.1.0.zip](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/checklist-pro-v1.1.0/checklist-pro-v1.1.0.zip) ([SHA256SUMS](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/checklist-pro-v1.1.0/SHA256SUMS))
+- **Download:** [checklist-pro-v1.2.0.zip](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/checklist-pro-v1.2.0/checklist-pro-v1.2.0.zip) ([SHA256SUMS](https://github.com/SYS-TomaszOtto/tools-downloads/releases/download/checklist-pro-v1.2.0/SHA256SUMS))
 - **How to run:** unzip and double-click `index.html` to open it in Edge or Chrome.
 
 ## Pathway Pro
